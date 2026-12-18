@@ -1,4 +1,4 @@
-import type { CommonContext, Config } from '@node-in-layers/core'
+import type { CommonContext, Config, ConfigWith } from '@node-in-layers/core'
 import type { JsonObj, JsonAble } from 'functional-models'
 
 import { SecretsNamespace } from '../types.js'
@@ -71,9 +71,21 @@ export type SecretsConfig = Readonly<{
   dotenvFilePath?: string
 }>
 
-export type WithSecretsConfig<TConfig extends Config = Config> = TConfig & {
+/**
+ * Secrets core domain config slice. Compose with ConfigWith<[SecretsDomainConfig, ...]>.
+ */
+export type SecretsDomainConfig = Readonly<{
   [SecretsNamespace.Core]?: SecretsConfig
-}
+}>
+
+/**
+ * System config that includes the optional secrets core slice.
+ * Prefer ConfigWith<[SecretsDomainConfig]> for new code; this alias remains for consumers.
+ */
+export type WithSecretsConfig<TConfig extends Config = Config> = ConfigWith<
+  [SecretsDomainConfig]
+> &
+  TConfig
 
 export type FullSecretsService = Readonly<{
   getStoredSecret: (props: GetSecretProps) => Promise<string>

@@ -1,4 +1,4 @@
-import type { Config, CommonContext } from '@node-in-layers/core'
+import type { Config, CommonContext, ConfigWith } from '@node-in-layers/core'
 import { memoizeValue, ServicesContext } from '@node-in-layers/core/index.js'
 import type { JsonObj } from 'functional-models'
 
@@ -10,6 +10,7 @@ import type {
   FullSecretsService,
   GetSecretProps,
   SecretsConfig,
+  SecretsDomainConfig,
   SecretsService,
   WithSecretsConfig,
 } from './types.js'
@@ -84,7 +85,7 @@ const resolveRawSecretsService = async (
 }
 
 export const create = (
-  context: ServicesContext<WithSecretsConfig>
+  context: ServicesContext<ConfigWith<[SecretsDomainConfig]>>
 ): FullSecretsService => {
   const secretsConfig = context.config[SecretsNamespace.Core] ?? {}
 

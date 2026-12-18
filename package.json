@@ -1,7 +1,7 @@
 {
   "name": "@node-in-layers/secrets",
   "type": "module",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "The official secrets handling library for Node-in-Layers systems",
   "main": "index.js",
   "scripts": {
@@ -63,11 +63,12 @@
     "typescript": "5.3.3"
   },
   "dependencies": {
-    "@node-in-layers/core": "^1.15.4",
+    "@node-in-layers/core": "^1.20.1",
     "dotenv": "^16.6.1",
-    "functional-models": "^3.9.0",
+    "functional-models": "^3.12.4",
     "json5": "^2.2.3",
-    "lodash": "^4.17.23",
-    "tsx": "^4.21.0"
+    "lodash": "^4.18.1",
+    "tsx": "^4.21.0",
+    "zod": "^4.6.7"
   }
 }
