@@ -205,6 +205,30 @@ export const create = (context: ServicesContext): MyDomainServices => {
 This domain provides the most common capability of loading secrets at runtime, by replacing structured secret placeholders, via a secrets manager.
 Instead of calling stored secrets each time they're used, the path to secrets can be configured in the config, and then at load time, all secrets are pulled down and set in the config. These secrets can then be seamlessly used throughout the application.
 
+Domain types and schemas describe the resolved values. Type config files with `WithSecrets<SystemConfig>` so any field may be the real value or a `nil-secret` placeholder.
+
+```typescript
+import { WithSecrets } from '@node-in-layers/secrets'
+import { SystemConfig } from './src/types.js'
+
+export type RawSystemConfig = WithSecrets<SystemConfig>
+
+export default (): RawSystemConfig => ({
+  environment: 'base',
+  systemName: 'your-system-name',
+  // ...
+  yourDomain: {
+    mySecretKey: {
+      type: 'nil-secret',
+      format: 'string',
+      key: '/your-system-name/dev/my-secret-key',
+    },
+  },
+})
+```
+
+After globals run, layers see `SystemConfig`, where that field is the resolved value.
+
 #### How To Use
 
 1. Define and create a placeholder for your secret inside your configuration file.

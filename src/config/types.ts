@@ -23,6 +23,18 @@ export type NilSecretEntry = Readonly<{
   readonly [data: string]: JsonAble
 }>
 
+/**
+ * Raw config-file type. Any value may be the resolved type or a {@link NilSecretEntry}.
+ * Domain types and schemas stay on the post-globals resolved shape.
+ */
+export type WithSecrets<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends readonly (infer U)[]
+    ? ReadonlyArray<WithSecrets<U>> | NilSecretEntry
+    : T extends object
+      ? { readonly [K in keyof T]: WithSecrets<T[K]> } | NilSecretEntry
+      : T | NilSecretEntry
+
 export type NilSecretsToReplace = Readonly<Record<string, NilSecretEntry>>
 
 export type ConfigServices = Readonly<object>
