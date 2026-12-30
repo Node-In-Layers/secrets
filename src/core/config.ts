@@ -4,9 +4,9 @@ import { SecretsNamespace } from '../types.js'
 const secretsConfigSchema = z.object({
   dotenvFilePath: z.string().optional(),
   secretServiceFactory: z
-    .custom<
-      ((...args: never[]) => unknown) | undefined
-    >(value => value === undefined || typeof value === 'function')
+    .custom<((...args: never[]) => unknown) | undefined>(
+      value => value === undefined || typeof value === 'function'
+    )
     .optional(),
 })
 
